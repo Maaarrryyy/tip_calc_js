@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="output.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <main
+      class="min-h-screen w-full p-4 md:p-8 flex items-center justify-center"
+    >
+      <h1 class="sr-only">Калькулятор чаевых и разделения счёта</h1>
+
+      <form
+        id="calculator-form"
+        novalidate
+        class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl bg-white shadow-2xl rounded-2xl p-6 md:p-8"
+      >
+        <!-- Левая колонка: Ввод данных -->
+        <div class="flex flex-col gap-6">
+          <!-- Поле: Сумма счёта -->
+          <div class="flex flex-col gap-2">
+            <label for="bill-input" class="text-sm font-semibold text-zinc-600">
+              Сумма счёта ($)
+            </label>
+            <div class="relative">
+              <input
+                id="bill-input"
+                name="bill"
+                type="number"
+                step="0.01"
+                min="0"
+                inputmode="decimal"
+                placeholder="0.00"
+                class="w-full border border-zinc-300 rounded-lg px-4 py-3 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+          </div>
+
+          <!-- Группа: Выбор процента чаевых -->
+          <fieldset class="flex flex-col gap-2 border-none p-0 m-0">
+            <legend class="text-sm font-semibold text-zinc-600 mb-2">
+              Выберите % чаевых
+            </legend>
+            <div class="grid grid-cols-3 gap-3">
+              <button
+                type="button"
+                data-tip="5"
+                class="tip-btn p-3 bg-zinc-800 text-white font-bold rounded-lg hover:bg-emerald-500 transition-colors focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+              >
+                5%
+              </button>
+              <button
+                type="button"
+                data-tip="10"
+                class="tip-btn p-3 bg-zinc-800 text-white font-bold rounded-lg hover:bg-emerald-500 transition-colors focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+              >
+                10%
+              </button>
+              <button
+                type="button"
+                data-tip="15"
+                class="tip-btn p-3 bg-zinc-800 text-white font-bold rounded-lg hover:bg-emerald-500 transition-colors focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+              >
+                15%
+              </button>
+              <button
+                type="button"
+                data-tip="25"
+                class="tip-btn p-3 bg-zinc-800 text-white font-bold rounded-lg hover:bg-emerald-500 transition-colors focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+              >
+                25%
+              </button>
+              <button
+                type="button"
+                data-tip="50"
+                class="tip-btn p-3 bg-zinc-800 text-white font-bold rounded-lg hover:bg-emerald-500 transition-colors focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+              >
+                50%
+              </button>
+
+              <label for="custom-tip-input" class="sr-only"
+                >Произвольный процент чаевых</label
+              >
+              <input
+                id="custom-tip-input"
+                name="customTip"
+                type="number"
+                min="0"
+                max="100"
+                inputmode="numeric"
+                placeholder="Свой %"
+                class="border border-zinc-300 rounded-lg px-2 text-center text-lg font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+            </div>
+          </fieldset>
+
+          <!-- Поле: Количество гостей -->
+          <div class="flex flex-col gap-2">
+            <div class="flex justify-between items-center">
+              <label
+                for="people-input"
+                class="text-sm font-semibold text-zinc-600"
+              >
+                Количество гостей
+              </label>
+              <!-- Контейнер ошибки для скринридеров и UI -->
+              <span
+                id="people-error"
+                class="text-xs font-semibold text-red-500 hidden"
+                aria-live="polite"
+              >
+                Не может быть 0
+              </span>
+            </div>
+            <input
+              id="people-input"
+              name="people"
+              type="number"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              placeholder="1"
+              aria-describedby="people-error"
+              aria-invalid="false"
+              class="w-full border border-zinc-300 rounded-lg px-4 py-3 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            />
+          </div>
+        </div>
+
+        <!-- Правая колонка: Вывод результатов -->
+        <section
+          aria-label="Результаты расчёта"
+          class="bg-zinc-900 text-white rounded-xl p-6 md:p-8 flex flex-col justify-between gap-8"
+        >
+          <div class="flex flex-col gap-6" aria-live="polite">
+            <div class="flex justify-between items-center">
+              <div>
+                <h2 class="text-sm font-bold">Чаевые</h2>
+                <p class="text-xs text-zinc-400">/ на человека</p>
+              </div>
+              <output
+                id="tip-amount-output"
+                class="text-3xl md:text-4xl font-extrabold text-emerald-400"
+              >
+                $0.00
+              </output>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <div>
+                <h2 class="text-sm font-bold">Итого</h2>
+                <p class="text-xs text-zinc-400">/ на человека</p>
+              </div>
+              <output
+                id="total-amount-output"
+                class="text-3xl md:text-4xl font-extrabold text-emerald-400"
+              >
+                $0.00
+              </output>
+            </div>
+          </div>
+
+          <button
+            id="reset-btn"
+            type="button"
+            disabled
+            class="w-full py-3 bg-emerald-500 text-zinc-900 font-bold uppercase rounded-lg opacity-30 cursor-not-allowed hover:bg-emerald-400 transition-all focus:ring-2 focus:ring-white"
+          >
+            Сброс
+          </button>
+        </section>
+      </form>
+    </main>
+  </body>
+</html>
